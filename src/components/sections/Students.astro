@@ -6,6 +6,7 @@ import InfoCard from "@/pages/student/InfoCard.astro";
 import CardContent from "@/pages/student/CardContent.astro";
 import FaqCard from "@/pages/student/FaqCard.astro";
 import WorkQuiz from "@/pages/student/WorkQuiz.astro";
+import StudentSessions from "@/pages/student/StudentSessions.astro";
 import { i18n, getRenderedContent } from "@/i18n/utils";
 import { getEntry } from "astro:content";
 
@@ -73,6 +74,7 @@ const timelineItems: {
   html: string | null | undefined;
   gallery: [ImageMetadata, ImageMetadata];
   quiz?: boolean;
+  sessions?: boolean;
 }[] = [
   {
     title: t("student.what.title"),
@@ -116,6 +118,7 @@ const timelineItems: {
     imgAlt: t("student.session.imgAlt"),
     html: studentSession?.html,
     gallery: [SessionPhoto2, SessionPhoto3],
+    sessions: true,
   },
 ];
 ---
@@ -175,6 +178,7 @@ const timelineItems: {
                 >
                   <CardContent html={item.html}>
                     {item.quiz && <WorkQuiz slot="action" />}
+                    {item.sessions && <StudentSessions slot="action" />}
                   </CardContent>
                 </InfoCard>
               </div>
