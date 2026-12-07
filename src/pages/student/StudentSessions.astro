@@ -1,0 +1,387 @@
+---
+import { Image } from "astro:assets";
+import { X } from "@lucide/astro";
+import { i18n } from "@/i18n/utils";
+import CompanyPlaceholder from "@/assets/company-placeholder.svg";
+
+const { translate: t } = i18n(Astro);
+const dialogId = "student-sessions-dialog";
+const headingId = "student-sessions-heading";
+
+// Placeholder until the DELTA 2027 company list exists.
+const companies = [{ name: "Acme Inc", logo: CompanyPlaceholder }];
+---
+
+<button
+  type="button"
+  class="btn btn-accent"
+  data-sessions-open
+  aria-haspopup="dialog"
+  aria-controls={dialogId}
+>
+  {t("studentSessions.open")}
+</button>
+
+<dialog
+  id={dialogId}
+  aria-labelledby={headingId}
+  class="modal-dialog m-auto max-h-[85dvh] w-[min(92vw,40rem)] overflow-y-auto rounded-2xl frosted-glass bg-card-highlight p-6 text-card-content sm:p-8"
+>
+  <div class="flex flex-col gap-6">
+    <div class="flex items-start justify-between gap-4">
+      <h3 id={headingId} class="text-2xl font-bold text-brand-primary">
+        {t("studentSessions.title")}
+      </h3>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        data-sessions-close
+        aria-label={t("studentSessions.close")}
+      >
+        <X class="size-4" />
+      </button>
+    </div>
+
+    <form
+      data-sessions-form
+      data-company-error={t("studentSessions.companyError")}
+      data-file-error={t("studentSessions.fileError")}
+      data-file-type-error={t("studentSessions.fileTypeError")}
+      data-file-size-error={t("studentSessions.fileSizeError")}
+      data-generic-error={t("studentSessions.genericError")}
+      data-submitting={t("studentSessions.submitting")}
+      class="flex flex-col gap-5"
+    >
+      <fieldset data-sessions-fields class="flex min-w-0 flex-col gap-5">
+        <p class="text-card-content-muted">{t("studentSessions.intro")}</p>
+
+        <label class="flex flex-col gap-2">
+          <span class="font-bold">
+            {t("studentSessions.name")}
+            <span aria-hidden="true" class="text-destructive">*</span>
+          </span>
+          <input
+            type="text"
+            name="name"
+            class="field font-normal"
+            placeholder={t("studentSessions.namePlaceholder")}
+            autocomplete="name"
+            required
+          />
+        </label>
+
+        <label class="flex flex-col gap-2">
+          <span class="font-bold">
+            {t("studentSessions.email")}
+            <span aria-hidden="true" class="text-destructive">*</span>
+          </span>
+          <input
+            type="email"
+            name="email"
+            class="field font-normal"
+            placeholder={t("studentSessions.emailPlaceholder")}
+            autocomplete="email"
+            required
+          />
+        </label>
+
+        <fieldset class="flex min-w-0 flex-col gap-3">
+          <legend class="font-bold">
+            {t("studentSessions.companies")}
+            <span aria-hidden="true" class="text-destructive">*</span>
+          </legend>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {
+              companies.map((company) => (
+                <button
+                  type="button"
+                  data-company={company.name}
+                  aria-pressed="false"
+                  class="flex min-h-40 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card/60 p-4 text-center transition-colors duration-200 outline-none hover:bg-card-highlight focus-visible:ring-2 focus-visible:ring-brand-primary/60 aria-pressed:border-brand-primary aria-pressed:ring-2 aria-pressed:ring-brand-primary"
+                >
+                  <Image
+                    src={company.logo}
+                    alt=""
+                    width={96}
+                    height={96}
+                    class="size-16 object-contain"
+                  />
+                  <span class="font-semibold">{company.name}</span>
+                </button>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <label class="flex flex-col gap-2">
+          <span class="font-bold">
+            {t("studentSessions.cv")}
+            <span aria-hidden="true" class="text-destructive">*</span>
+          </span>
+          <input
+            type="file"
+            name="cv"
+            data-sessions-file
+            accept="application/pdf"
+            class="field cursor-pointer font-normal text-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-card-highlight file:px-4 file:py-1.5 file:font-semibold file:text-card-content"
+          />
+        </label>
+        <p class="-mt-3 text-sm text-card-content-muted">
+          {t("studentSessions.cvHint")}
+        </p>
+
+        <label class="flex flex-col gap-2">
+          <span class="font-bold">
+            {t("studentSessions.about")}
+            <span aria-hidden="true" class="text-destructive">*</span>
+          </span>
+          <textarea
+            name="about"
+            class="field min-h-32 resize-y font-normal"
+            placeholder={t("studentSessions.aboutPlaceholder")}
+            required></textarea>
+        </label>
+
+        <div
+          class="flex items-start gap-3 rounded-xl border border-border bg-card/60 p-4"
+        >
+          <input
+            id="student-sessions-gdpr"
+            type="checkbox"
+            name="gdpr"
+            class="mt-1 size-4 shrink-0 accent-brand-primary"
+            required
+          />
+          <label
+            for="student-sessions-gdpr"
+            class="text-sm text-card-content-muted"
+          >
+            {t("studentSessions.gdpr")}
+            <span aria-hidden="true" class="text-destructive">*</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <p
+        data-sessions-error
+        role="alert"
+        hidden
+        class="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+      >
+      </p>
+
+      <button
+        type="submit"
+        class="btn btn-accent w-full py-3"
+        data-sessions-submit
+      >
+        {t("studentSessions.submit")}
+      </button>
+    </form>
+
+    <div
+      data-sessions-success
+      hidden
+      tabindex="-1"
+      class="flex flex-col items-center gap-3 rounded-xl border border-brand-primary/40 bg-card/60 p-6 text-center outline-none"
+    >
+      <h4 class="text-xl font-bold">
+        {t("studentSessions.successTitle")}
+      </h4>
+      <p class="text-card-content-muted">{t("studentSessions.successBody")}</p>
+      <button type="button" class="btn btn-ghost" data-sessions-again>
+        {t("studentSessions.another")}
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbyrnlKuZtkPxznUjEwAhI03aztfcpuFGSPbADFr_E5sNNFKAVDkcuy_DemmobO8F7xMYQ/exec";
+  const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+  const toBase64 = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(reader.error);
+    });
+
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "#student-sessions-dialog",
+  );
+  const openBtn = document.querySelector<HTMLButtonElement>(
+    "[data-sessions-open]",
+  );
+  if (dialog && openBtn) {
+    const form = dialog.querySelector<HTMLFormElement>("[data-sessions-form]");
+    const fields = dialog.querySelector<HTMLFieldSetElement>(
+      "[data-sessions-fields]",
+    );
+    const fileInput = dialog.querySelector<HTMLInputElement>(
+      "[data-sessions-file]",
+    );
+    const submitBtn = dialog.querySelector<HTMLButtonElement>(
+      "[data-sessions-submit]",
+    );
+    const errorEl = dialog.querySelector<HTMLElement>("[data-sessions-error]");
+    const successEl = dialog.querySelector<HTMLElement>(
+      "[data-sessions-success]",
+    );
+    const againBtn = dialog.querySelector<HTMLButtonElement>(
+      "[data-sessions-again]",
+    );
+    const closeBtn = dialog.querySelector<HTMLButtonElement>(
+      "[data-sessions-close]",
+    );
+    const companyButtons = Array.from(
+      dialog.querySelectorAll<HTMLButtonElement>("[data-company]"),
+    );
+
+    const selected = new Set<string>();
+    const submitLabel = submitBtn?.textContent ?? "";
+
+    const showError = (message: string | undefined) => {
+      if (!errorEl) return;
+      errorEl.textContent = message ?? "";
+      errorEl.hidden = !message;
+    };
+
+    const reset = () => {
+      form?.reset();
+      selected.clear();
+      for (const button of companyButtons) {
+        button.setAttribute("aria-pressed", "false");
+      }
+      showError(undefined);
+      if (form) form.hidden = false;
+      if (successEl) successEl.hidden = true;
+      if (submitBtn) submitBtn.textContent = submitLabel;
+    };
+
+    let closing = false;
+    const closeDialog = () => {
+      if (closing || !dialog.open) return;
+      closing = true;
+      const finish = () => {
+        dialog.removeEventListener("animationend", finish);
+        dialog.removeAttribute("data-closing");
+        closing = false;
+        if (dialog.open) dialog.close();
+      };
+      dialog.addEventListener("animationend", finish);
+      dialog.setAttribute("data-closing", "");
+      // Fallback in case the exit animation never fires.
+      setTimeout(finish, 300);
+    };
+
+    openBtn.addEventListener("click", () => {
+      // Keep a draft if the dialog was closed mid-entry; only clear after a
+      // successful submission.
+      if (successEl && !successEl.hidden) reset();
+      else showError(undefined);
+      dialog.showModal();
+    });
+    closeBtn?.addEventListener("click", closeDialog);
+    againBtn?.addEventListener("click", reset);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && dialog.open) {
+        event.preventDefault();
+        closeDialog();
+      }
+    });
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeDialog();
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeDialog();
+    });
+
+    for (const button of companyButtons) {
+      button.addEventListener("click", () => {
+        const name = button.dataset.company;
+        if (!name) return;
+        const isSelected = selected.has(name);
+        if (isSelected) selected.delete(name);
+        else selected.add(name);
+        button.setAttribute("aria-pressed", String(!isSelected));
+        showError(undefined);
+      });
+    }
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showError(undefined);
+
+      if (selected.size === 0) {
+        showError(form.dataset.companyError);
+        return;
+      }
+
+      const file = fileInput?.files?.[0];
+      if (!file) {
+        showError(form.dataset.fileError);
+        return;
+      }
+      if (file.type !== "application/pdf") {
+        showError(form.dataset.fileTypeError);
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        showError(form.dataset.fileSizeError);
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+
+      if (fields) fields.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = form.dataset.submitting ?? submitLabel;
+      }
+
+      try {
+        const fileData = await toBase64(file);
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            name,
+            email: String(data.get("email") ?? "").trim(),
+            companies: [...selected],
+            fileName: `${name.replace(/\s+/g, "_")}_CV.pdf`,
+            fileType: file.type,
+            fileData,
+            about: String(data.get("about") ?? "").trim(),
+          }),
+        });
+        const result = (await response.json()) as {
+          result: "success" | "error";
+          error?: string;
+        };
+        if (result.result !== "success") {
+          throw new Error(result.error ?? "Server error");
+        }
+
+        reset();
+        if (form) form.hidden = true;
+        if (successEl) {
+          successEl.hidden = false;
+          successEl.focus();
+        }
+      } catch (error) {
+        console.error("Student Sessions submission failed:", error);
+        showError(form.dataset.genericError);
+      } finally {
+        if (fields) fields.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+      }
+    });
+  }
+</script>
