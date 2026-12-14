@@ -53,6 +53,7 @@ redesign with this document updated.
 | Muted text        | `text-card-content-muted`                     | slate-600         | slate-400                     |
 | Links             | `text-backdrop-content-highlight`             | D-sek blue        | violet-400                    |
 | Surfaces          | `bg-card`, `bg-card-highlight`                | white 55% / 85%   | slate-900 60% / slate-800 80% |
+| Logo well         | `bg-logo-well`                                | white             | white                         |
 | Border            | `border-border`, `ring-border`                | slate-950 10%     | white 14%                     |
 | Page backdrop     | `bg-backdrop` + `--gradient-backdrop`         | white + pink wash | slate-950 + indigo            |
 | Glow              | `text-shadow-glow` (`--color-glow`)           | purple            | white                         |
@@ -159,6 +160,8 @@ Accordions, “read more” and package details all use one pattern — **not** 
 | Package cards     | `src/pages/company/index.astro`                    | Core DELTΔ packages → quiet entry pair (Non-profit/Startup); details open **after their group**.                                                            |
 | Package details   | `src/components/company/PackageDetails.astro`      | Full description: bold intro, subtitle, `Paketet innehåller:` Δ list, closing, CTA.                                                                         |
 | Pricing table     | `src/components/company/PricingTable.astro`        | Comparison matrix; equivalent tiers merged into one column; horizontal scroll allowed.                                                                      |
+| Attendee cards    | `src/components/attendees/AttendeeCard.astro`      | Square logo well fills most of the card; name + industry below; the whole card opens the profile dialog.                                                    |
+| Attendee dialog   | `src/components/attendees/AttendeeDialog.astro`    | Native `<dialog>` with logo, tags, localized description, contact and LinkedIn; ESC/backdrop close and focus return.                                        |
 | Timeline          | `src/pages/student/index.astro`                    | Rail + Δ marker on each card, alternating sides; opposite-side photo collages fade in while a row's fold is open.                                           |
 | Card content      | `src/pages/student/CardContent.astro`              | Lead paragraph + fold for the rest.                                                                                                                         |
 | Timeline rail     | `src/pages/student/index.astro`                    | Track + fill; `--rail-progress` updated on scroll; without JS only the track shows.                                                                         |
@@ -185,6 +188,8 @@ no `object-cover`); never commit or crop them again in the site.
   timeline and team tiles.
 - **Pricing**: intro → core packages (full) → entry pair (quiet) → comparison table. Details
   unfold directly under the clicked group.
+- **Attendees**: logo-first grid (2/3/4 columns) with no search/filter for the expected 15–30
+  exhibitors; details open in a dialog.
 - **Long-form pages**: first paragraph + fold per section; never a wall of text.
 - **404 / coming soon**: content-hugging card (`max-w-lg`, no inner scroll), pale gradient.
 - **Footer**: plain on the backdrop gradient (no separate background); contact columns.

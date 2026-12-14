@@ -1,0 +1,39 @@
+---
+import AttendeeLogo from "./AttendeeLogo.astro";
+import type { AttendeeView } from "./types";
+
+interface Props {
+  attendee: AttendeeView;
+  dialogId: string;
+}
+
+const { attendee, dialogId } = Astro.props;
+---
+
+<button
+  type="button"
+  data-attendee-dialog={dialogId}
+  aria-haspopup="dialog"
+  aria-controls={dialogId}
+  class="group frosted-glass flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl p-0 text-center transition-colors duration-200 hover:ring-brand-primary/50 focus-visible:ring-2 focus-visible:ring-brand-primary/60 focus-visible:outline-none"
+>
+  <AttendeeLogo
+    name={attendee.name}
+    image={attendee.image}
+    class="aspect-square w-full border-b border-border/60"
+    imageClass="p-2"
+    monogramClass="text-4xl sm:text-5xl"
+  />
+  <span class="flex w-full flex-col gap-1 px-3 pt-3 pb-4 sm:px-4">
+    <span
+      class="text-base leading-snug font-bold break-words text-balance text-card-content sm:text-lg"
+    >
+      {attendee.name}
+    </span>
+    <span
+      class="font-mono text-[11px] tracking-widest break-words text-card-content-muted uppercase"
+    >
+      {attendee.industry}
+    </span>
+  </span>
+</button>

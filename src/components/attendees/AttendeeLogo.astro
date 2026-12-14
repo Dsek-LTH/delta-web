@@ -1,0 +1,52 @@
+---
+import { twMerge } from "tailwind-merge";
+import { getInitials } from "./initials";
+
+interface Props {
+  name: string;
+  image: string | null;
+  class?: string;
+  imageClass?: string;
+  monogramClass?: string;
+}
+
+const {
+  name,
+  image,
+  class: className,
+  imageClass,
+  monogramClass,
+} = Astro.props;
+---
+
+<span
+  class={twMerge(
+    "grid place-items-center overflow-hidden",
+    image ? "bg-logo-well" : "bg-card-highlight/60",
+    className,
+  )}
+>
+  {
+    image ? (
+      <img
+        src={image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width="800"
+        height="800"
+        class={twMerge("h-full w-full object-contain", imageClass)}
+      />
+    ) : (
+      <span
+        aria-hidden="true"
+        class={twMerge(
+          "font-mono font-bold tracking-tight text-brand-primary",
+          monogramClass,
+        )}
+      >
+        {getInitials(name)}
+      </span>
+    )
+  }
+</span>

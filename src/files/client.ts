@@ -62,6 +62,28 @@ export const getGroupImages = async (): Promise<Record<string, string>> => {
   return images;
 };
 
+export const getAttendeeImages = async (): Promise<Record<number, string>> => {
+  const bucket = publicBucket();
+  const prefix = "attendees/";
+  const images: Record<number, string> = {};
+
+  try {
+    for await (const object of minio.listObjectsV2(bucket, prefix, true)) {
+      if (!object.name?.endsWith(".webp")) continue;
+      const id = Number(
+        object.name.slice(prefix.length).replace(/\.webp$/, ""),
+      );
+      if (!Number.isInteger(id) || id <= 0) continue;
+      images[id] =
+        `${MINIO_BASE_URL}${bucket}/${object.name}?v=${object.lastModified.getTime()}`;
+    }
+  } catch (err: any) {
+    console.error(`Unexpected MinIO error listing ${prefix}:`, err);
+  }
+
+  return images;
+};
+
 const getImage = async (
   bucket: string,
   objectName: string,

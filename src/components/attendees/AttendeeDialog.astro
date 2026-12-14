@@ -1,0 +1,139 @@
+---
+import { X } from "@lucide/astro";
+
+import { i18n } from "@/i18n/utils";
+import AttendeeLogo from "./AttendeeLogo.astro";
+import type { AttendeeView } from "./types";
+
+interface Props {
+  attendee: AttendeeView;
+  id: string;
+}
+
+const { attendee, id } = Astro.props;
+const { lang, translate: t } = i18n(Astro);
+
+const description =
+  lang === "sv" ? attendee.descriptionSv : attendee.descriptionEn;
+const tags = attendee.tags
+  .split(",")
+  .map((tag) => tag.trim())
+  .filter(Boolean);
+const contact = attendee.contact.trim();
+const contactIsEmail = /^[^\s@]+@[^\s@]+$/.test(contact);
+const contactIsUrl = /^https?:\/\//i.test(contact);
+const linkedin = attendee.linkedin.trim();
+const showLinkedin = linkedin.length > 0 && linkedin !== "#";
+---
+
+<dialog
+  id={id}
+  data-attendee-dialog-box
+  aria-labelledby={`${id}-title`}
+  class="frosted-glass m-auto max-h-[min(90dvh,48rem)] w-[calc(100%_-_2rem)] max-w-lg overflow-hidden rounded-2xl border-0 p-0 text-card-content open:animate-rise backdrop:bg-backdrop/70 backdrop:backdrop-blur-sm"
+>
+  <form method="dialog" class="absolute top-4 right-4 z-10">
+    <button
+      type="submit"
+      aria-label={t("attendees.dialog.close")}
+      class="btn btn-ghost size-9 rounded-full p-0"
+    >
+      <X class="size-4" />
+    </button>
+  </form>
+
+  <div class="flex max-h-[inherit] flex-col gap-5 overflow-y-auto p-6 sm:p-8">
+    <div class="flex items-center gap-4 pr-10">
+      <AttendeeLogo
+        name={attendee.name}
+        image={attendee.image}
+        class="size-20 shrink-0 rounded-xl ring-1 ring-border"
+        imageClass="p-1.5"
+        monogramClass="text-2xl"
+      />
+      <div class="min-w-0">
+        <h3
+          id={`${id}-title`}
+          class="text-2xl font-bold text-balance text-card-content"
+        >
+          {attendee.name}
+        </h3>
+        <p
+          class="mt-1 font-mono text-xs tracking-wider text-card-content-muted uppercase"
+        >
+          {t("attendees.dialog.industry")} · {attendee.industry}
+        </p>
+      </div>
+    </div>
+
+    {
+      tags.length > 0 && (
+        <div class="flex flex-col gap-2">
+          <p class="font-mono text-xs tracking-wider text-card-content-muted uppercase">
+            {t("attendees.dialog.tags")}
+          </p>
+          <ul class="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li class="rounded-full bg-card-highlight px-3 py-1 text-xs font-medium text-card-content ring-1 ring-border">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <p class="leading-relaxed text-card-content">{description}</p>
+
+    {
+      (contact || showLinkedin) && (
+        <div class="flex flex-col gap-3 border-t border-border/60 pt-5">
+          {contact && (
+            <>
+              <p class="font-mono text-xs tracking-wider text-card-content-muted uppercase">
+                {t("attendees.dialog.contact")}
+              </p>
+              {contactIsEmail ? (
+                <a
+                  href={`mailto:${contact}`}
+                  class="w-fit max-w-full break-all text-backdrop-content-highlight transition-colors hover:text-backdrop-content-highlight/80"
+                >
+                  {contact}
+                </a>
+              ) : contactIsUrl ? (
+                <a
+                  href={contact}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-fit max-w-full break-all text-backdrop-content-highlight transition-colors hover:text-backdrop-content-highlight/80"
+                >
+                  {contact}
+                </a>
+              ) : (
+                <p class="text-card-content">{contact}</p>
+              )}
+            </>
+          )}
+          {showLinkedin && (
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost w-fit rounded-full px-4 py-2 text-sm"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="size-4 shrink-0"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              {t("attendees.dialog.linkedin")}
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</dialog>

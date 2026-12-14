@@ -32,6 +32,8 @@
     transparent
   );
   --color-card-shimmer: color-mix(in srgb, var(--brand-pink) 12%, transparent);
+  /* Stays light in both themes so company marks read on dark cards. */
+  --color-logo-well: var(--color-white);
 
   /* Structural */
   --color-border: color-mix(in srgb, var(--color-slate-950) 10%, transparent);
