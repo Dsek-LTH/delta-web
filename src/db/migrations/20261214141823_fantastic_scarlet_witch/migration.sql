@@ -1,0 +1,1 @@
+ALTER TABLE `attendees_table` ADD `logoPlate` text DEFAULT 'light' NOT NULL;

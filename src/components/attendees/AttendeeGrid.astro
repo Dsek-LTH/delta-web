@@ -1,0 +1,59 @@
+---
+import AttendeeCard from "./AttendeeCard.astro";
+import AttendeeDialog from "./AttendeeDialog.astro";
+import type { AttendeeView } from "./types";
+
+interface Props {
+  attendees: AttendeeView[];
+}
+
+const { attendees } = Astro.props;
+const dialogId = (attendee: AttendeeView) => `attendee-dialog-${attendee.id}`;
+---
+
+<div
+  class="reveal grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"
+>
+  {
+    attendees.map((attendee) => (
+      <AttendeeCard attendee={attendee} dialogId={dialogId(attendee)} />
+    ))
+  }
+</div>
+
+{
+  attendees.map((attendee) => (
+    <AttendeeDialog attendee={attendee} id={dialogId(attendee)} />
+  ))
+}
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>(
+    "[data-attendee-dialog]",
+  );
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const id = trigger.dataset.attendeeDialog;
+      const dialog = id ? document.getElementById(id) : null;
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+
+  document
+    .querySelectorAll<HTMLDialogElement>("dialog[data-attendee-dialog-box]")
+    .forEach((dialog) => {
+      // Clicking the dialog element itself is a backdrop click; the content
+      // lives in an inner panel, so clicks on the panel never match.
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("close", () => {
+        const trigger = document.querySelector<HTMLElement>(
+          `[data-attendee-dialog="${dialog.id}"]`,
+        );
+        trigger?.focus();
+      });
+    });
+</script>

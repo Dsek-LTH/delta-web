@@ -54,6 +54,52 @@ export const profileImageCompression: CompressionOptions = {
   },
 };
 
+const LOGO_LIGHT_THRESHOLD = 0.65;
+
+// Alpha-weighted luminance of the visible pixels: light marks need a dark
+// plate and dark marks need a light one.
+export const detectLogoPlate = async (
+  image: File,
+): Promise<"light" | "dark"> => {
+  if (image.size > MAX_IMAGE_SIZE_BYTES) return "light";
+
+  try {
+    const buffer = Buffer.from(await image.arrayBuffer());
+    const { data } = await sharp(buffer, { limitInputPixels: MAX_IMAGE_PIXELS })
+      .rotate()
+      .resize({
+        width: 64,
+        height: 64,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    let weightedLuminance = 0;
+    let weight = 0;
+
+    for (let index = 0; index < data.length; index += 4) {
+      const alpha = data[index + 3] / 255;
+      if (alpha <= 0.05) continue;
+
+      const luminance =
+        (0.2126 * data[index] +
+          0.7152 * data[index + 1] +
+          0.0722 * data[index + 2]) /
+        255;
+      weightedLuminance += luminance * alpha;
+      weight += alpha;
+    }
+
+    if (weight === 0) return "light";
+    return weightedLuminance / weight > LOGO_LIGHT_THRESHOLD ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+};
+
 export const uploadFile = async (
   context: AuthContext,
   file: File,

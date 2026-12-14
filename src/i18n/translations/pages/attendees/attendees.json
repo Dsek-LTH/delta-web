@@ -2,14 +2,28 @@
   "prefix": "attendees",
   "en": {
     "title": "Attendees",
-    "teaser.title": "The companies of DELTA 2027 will be shown here.",
-    "teaser.text": "We're filling the fair floor right now — check back soon for the full lineup.",
-    "teaser.cta": "Get your company on the list"
+    "intro": "Meet the companies on the fair floor. Open a company to read more and find their contact.",
+    "count.one": "company",
+    "count.other": "companies",
+    "empty": "The list is being finalized — check back soon for the full lineup.",
+    "cta": "Get your company on the list",
+    "dialog.close": "Close",
+    "dialog.industry": "Industry",
+    "dialog.tags": "Tags",
+    "dialog.contact": "Contact",
+    "dialog.linkedin": "LinkedIn"
   },
   "sv": {
     "title": "Deltagare",
-    "teaser.title": "Företagen på DELTA 2027 presenteras här.",
-    "teaser.text": "Vi fyller mässgolvet just nu – kika tillbaka snart för hela listan.",
-    "teaser.cta": "Vill du ha ert företag med på listan?"
+    "intro": "Möt företagen på mässgolvet. Öppna ett företag för att läsa mer och hitta kontaktuppgifter.",
+    "count.one": "företag",
+    "count.other": "företag",
+    "empty": "Listan färdigställs just nu – kika tillbaka snart för hela uppställningen.",
+    "cta": "Vill du ha ert företag med på listan?",
+    "dialog.close": "Stäng",
+    "dialog.industry": "Bransch",
+    "dialog.tags": "Taggar",
+    "dialog.contact": "Kontakt",
+    "dialog.linkedin": "LinkedIn"
   }
 }

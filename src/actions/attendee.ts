@@ -4,10 +4,12 @@ import { db } from "@/db/connect";
 import { attendeesTable } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import {
+  detectLogoPlate,
   optionalImage,
   profileImageCompression,
   uploadFile,
 } from "@/files/uploadFiles";
+import type { AttendeeLogoPlate } from "@/constants";
 import { getAttendeeImageObjectName, publicBucket } from "@/files/client";
 import fileHandler from "@/files/fileHandler";
 import type { AuthContext } from "@/auth/authorize";
@@ -53,7 +55,17 @@ const attendeeFields = {
   tags: z.string().trim().min(1).transform(normalizeTags),
   contact: z.string().trim().min(1),
   linkedin: z.union([z.url(), z.literal(""), z.literal("#")]),
+  logoPlate: z.enum(["auto", "light", "dark"]).default("auto"),
   image: optionalImage,
+};
+
+const resolveLogoPlate = async (
+  requested: "auto" | AttendeeLogoPlate,
+  image: File | undefined,
+): Promise<AttendeeLogoPlate | undefined> => {
+  if (requested !== "auto") return requested;
+  if (!image) return undefined;
+  return detectLogoPlate(image);
 };
 
 export const attendee = {
@@ -66,6 +78,7 @@ export const attendee = {
     handler: async (input, context) => {
       let imageWarning: ImageWarningCode | undefined;
       try {
+        const logoPlate = await resolveLogoPlate(input.logoPlate, input.image);
         const updated = await db
           .update(attendeesTable)
           .set({
@@ -76,6 +89,7 @@ export const attendee = {
             tags: input.tags,
             contact: input.contact,
             linkedin: input.linkedin,
+            ...(logoPlate ? { logoPlate } : {}),
           })
           .where(eq(attendeesTable.id, input.id))
           .returning({ id: attendeesTable.id })
@@ -112,6 +126,8 @@ export const attendee = {
     handler: async (input, context) => {
       let id: number;
       try {
+        const logoPlate =
+          (await resolveLogoPlate(input.logoPlate, input.image)) ?? "light";
         const inserted = await db
           .insert(attendeesTable)
           .values({
@@ -122,6 +138,7 @@ export const attendee = {
             tags: input.tags,
             contact: input.contact,
             linkedin: input.linkedin,
+            logoPlate,
           })
           .returning({ id: attendeesTable.id })
           .get();

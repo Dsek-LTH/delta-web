@@ -32,6 +32,13 @@
     transparent
   );
   --color-card-shimmer: color-mix(in srgb, var(--brand-pink) 12%, transparent);
+  /* Chosen per logo so marks read in either theme; same values in both themes. */
+  --color-logo-plate-light: color-mix(
+    in srgb,
+    var(--color-slate-100) 70%,
+    var(--color-slate-200)
+  );
+  --color-logo-plate-dark: var(--color-slate-900);
 
   /* Structural */
   --color-border: color-mix(in srgb, var(--color-slate-950) 10%, transparent);

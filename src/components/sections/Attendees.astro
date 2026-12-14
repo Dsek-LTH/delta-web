@@ -1,18 +1,22 @@
 ---
-import { i18n } from "@/i18n/utils";
+import AttendeeGrid from "@/components/attendees/AttendeeGrid.astro";
 import { fairDate } from "@/constants";
+import { db } from "@/db/connect";
+import { attendeesTable } from "@/db/schema";
+import { getAttendeeImages } from "@/files/client";
+import { i18n } from "@/i18n/utils";
 
-const { translate: t } = i18n(Astro);
-
-// No attendee data yet — when the company list lands, render it here instead
-// of the teaser (and swap the heading back to `attendees.title`).
-const logoSlots = Array.from({ length: 12 });
-
-const teaserTitle = t("attendees.teaser.title");
+const { lang, translate: t } = i18n(Astro);
 const year = String(fairDate.getFullYear());
-// The teaser copy must contain the fair year or the accent silently drops.
-const [titleBefore, ...titleRest] = teaserTitle.split(year);
-const titleAfter = titleRest.join(year);
+
+const rows = await db.select().from(attendeesTable).all();
+const images = rows.length > 0 ? await getAttendeeImages() : {};
+const attendees = rows
+  .map((row) => ({ ...row, image: images[row.id] ?? null }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+const countLabel = t(
+  attendees.length === 1 ? "attendees.count.one" : "attendees.count.other",
+);
 ---
 
 <!-- Deltagare -->
@@ -21,65 +25,37 @@ const titleAfter = titleRest.join(year);
   data-nav-section="besokare"
   class="flex w-full max-w-7xl flex-col items-center gap-10 border-t border-border/60 px-6 py-24 lg:px-16"
 >
-  <h3
-    class="reveal max-w-3xl text-center text-3xl font-bold text-balance lg:text-4xl"
-  >
-    {titleBefore}{
-      teaserTitle.includes(year) && (
-        <span class="text-brand-primary">{year}</span>
+  <div class="reveal flex flex-col items-center gap-4 text-center">
+    <h2 class="text-4xl font-bold tracking-tight text-balance lg:text-5xl">
+      {t("attendees.title")}{" "}
+      <span class="text-brand-primary">{year}</span>
+    </h2>
+    <p class="max-w-xl leading-relaxed text-balance text-card-content-muted">
+      {t("attendees.intro")}
+    </p>
+    {
+      attendees.length > 0 && (
+        <p class="font-mono text-xs tracking-[0.2em] text-card-content-muted uppercase">
+          {attendees.length} {countLabel}
+        </p>
       )
-    }{titleAfter}
-  </h3>
-  <p
-    class="reveal max-w-xl text-center leading-relaxed text-card-content-muted"
-  >
-    {t("attendees.teaser.text")}
-  </p>
-
-  <div
-    class="reveal flex w-full flex-col gap-4 overflow-hidden py-1 [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-  >
-    <div class="flex w-max animate-marquee">
-      {
-        [0, 1].map((copy) => (
-          <div class="flex shrink-0 gap-4 pr-4" aria-hidden={copy === 1}>
-            {logoSlots.map(() => (
-              <span class="h-16 w-28 shrink-0 rounded-xl bg-card-highlight/40 ring-1 ring-border sm:w-36" />
-            ))}
-          </div>
-        ))
-      }
-    </div>
-    <div class="flex w-max animate-marquee-reverse">
-      {
-        [0, 1].map((copy) => (
-          <div class="flex shrink-0 gap-4 pr-4" aria-hidden={copy === 1}>
-            {logoSlots.map(() => (
-              <span class="h-16 w-36 shrink-0 rounded-xl bg-card-highlight/40 ring-1 ring-border sm:w-44" />
-            ))}
-          </div>
-        ))
-      }
-    </div>
-    <div
-      class="flex w-max animate-marquee [animation-delay:-12s] [animation-duration:65s]"
-    >
-      {
-        [0, 1].map((copy) => (
-          <div class="flex shrink-0 gap-4 pr-4" aria-hidden={copy === 1}>
-            {logoSlots.map(() => (
-              <span class="h-16 w-32 shrink-0 rounded-xl bg-card-highlight/40 ring-1 ring-border sm:w-40" />
-            ))}
-          </div>
-        ))
-      }
-    </div>
+    }
   </div>
+
+  {
+    attendees.length > 0 ? (
+      <AttendeeGrid attendees={attendees} />
+    ) : (
+      <p class="reveal max-w-xl text-center leading-relaxed text-card-content-muted">
+        {t("attendees.empty")}
+      </p>
+    )
+  }
 
   <a
     href="#foretag"
     class="btn btn-accent reveal rounded-full px-6 py-3 text-lg"
   >
-    {t("attendees.teaser.cta")}
+    {t("attendees.cta")}
   </a>
 </section>

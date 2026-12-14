@@ -1,5 +1,5 @@
 import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { deltaForceRoles } from "@/constants";
+import { attendeeLogoPlates, deltaForceRoles } from "@/constants";
 
 export const deltaForceTable = sqliteTable("delta_force_table", {
   id: int().primaryKey({ autoIncrement: true }),
@@ -24,4 +24,5 @@ export const attendeesTable = sqliteTable("attendees_table", {
   tags: text().notNull(),
   contact: text().notNull(),
   linkedin: text().notNull(),
+  logoPlate: text({ enum: attendeeLogoPlates }).notNull().default("light"),
 });

@@ -1,0 +1,228 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "id": "37f9fac4-a1b3-4dca-ad84-c99d98ea7de1",
+  "prevIds": [
+    "50d4ed55-ad61-4d1a-9515-9fb0c3c17305",
+    "9700357b-b559-4ffc-8e85-5f1ee154a364"
+  ],
+  "ddl": [
+    {
+      "name": "attendees_table",
+      "entityType": "tables"
+    },
+    {
+      "name": "delta_force_table",
+      "entityType": "tables"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "name",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "descriptionSv",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "descriptionEn",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "industry",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "tags",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "contact",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "linkedin",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'light'",
+      "generated": null,
+      "name": "logoPlate",
+      "entityType": "columns",
+      "table": "attendees_table"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "studentId",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "firstName",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "lastName",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "role",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "sortOrder",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "email",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "linkedin",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "github",
+      "entityType": "columns",
+      "table": "delta_force_table"
+    },
+    {
+      "columns": ["id"],
+      "nameExplicit": false,
+      "name": "attendees_table_pk",
+      "table": "attendees_table",
+      "entityType": "pks"
+    },
+    {
+      "columns": ["id"],
+      "nameExplicit": false,
+      "name": "delta_force_table_pk",
+      "table": "delta_force_table",
+      "entityType": "pks"
+    },
+    {
+      "columns": ["studentId"],
+      "nameExplicit": false,
+      "name": "delta_force_table_studentId_unique",
+      "entityType": "uniques",
+      "table": "delta_force_table"
+    },
+    {
+      "columns": ["email"],
+      "nameExplicit": false,
+      "name": "delta_force_table_email_unique",
+      "entityType": "uniques",
+      "table": "delta_force_table"
+    }
+  ],
+  "renames": []
+}
