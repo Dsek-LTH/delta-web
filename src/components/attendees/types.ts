@@ -1,3 +1,5 @@
+import type { AttendeeLogoPlate } from "@/constants";
+
 export interface AttendeeView {
   id: number;
   name: string;
@@ -7,5 +9,6 @@ export interface AttendeeView {
   tags: string;
   contact: string;
   linkedin: string;
+  logoPlate: AttendeeLogoPlate;
   image: string | null;
 }

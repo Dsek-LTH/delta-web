@@ -5,6 +5,7 @@ import { i18n } from "@/i18n/utils";
 import TextInput from "@/components/TextInput.astro";
 import TextArea from "@/components/TextArea.astro";
 import Label from "@/components/Label.astro";
+import SelectInput from "@/components/SelectInput.astro";
 import FileInput from "@/components/FileInput.astro";
 import { getAttendeeImage } from "@/files/client";
 import { attendeesTable } from "@/db/schema";
@@ -56,8 +57,25 @@ const fieldLabels: Record<string, string> = {
   tags: t("admin.attendees.attendee.tags"),
   contact: t("admin.attendees.attendee.contact"),
   linkedin: t("admin.attendees.attendee.linkedin"),
+  logoPlate: t("admin.attendees.attendee.logo-plate"),
 };
 const fieldLabel = (field: string) => fieldLabels[field] ?? field;
+const logoPlateOptions = [
+  {
+    value: "auto",
+    description: t("admin.attendees.attendee.logo-plate.auto"),
+  },
+  {
+    value: "light",
+    description: t("admin.attendees.attendee.logo-plate.light"),
+  },
+  {
+    value: "dark",
+    description: t("admin.attendees.attendee.logo-plate.dark"),
+  },
+];
+const selectedLogoPlate =
+  value("logoPlate") ?? (newAttendee ? "auto" : attendee.logoPlate);
 const attendeeImage: ImageMetadata = newAttendee
   ? DefaultProfileImage
   : await getAttendeeImage(attendee);
@@ -155,6 +173,18 @@ const attendeeImage: ImageMetadata = newAttendee
     />
 
     <FileInput name="image" />
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <Label name="logoPlate" label={t("admin.attendees.attendee.logo-plate")} />
+    <SelectInput
+      name="logoPlate"
+      id="logoPlate"
+      entries={logoPlateOptions}
+      selectedEntry={logoPlateOptions.find(
+        (option) => option.value === selectedLogoPlate,
+      ) ?? logoPlateOptions[0]}
+    />
   </div>
 
   <div class="flex gap-4 justify-between mt-4">

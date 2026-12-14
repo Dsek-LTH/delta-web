@@ -1,10 +1,12 @@
 ---
 import { twMerge } from "tailwind-merge";
+import type { AttendeeLogoPlate } from "@/constants";
 import { getInitials } from "./initials";
 
 interface Props {
   name: string;
   image: string | null;
+  plate: AttendeeLogoPlate;
   class?: string;
   imageClass?: string;
   monogramClass?: string;
@@ -13,6 +15,7 @@ interface Props {
 const {
   name,
   image,
+  plate,
   class: className,
   imageClass,
   monogramClass,
@@ -22,7 +25,11 @@ const {
 <span
   class={twMerge(
     "grid place-items-center overflow-hidden",
-    image ? "bg-logo-well" : "bg-card-highlight/60",
+    image
+      ? plate === "light"
+        ? "bg-logo-plate-light"
+        : "bg-logo-plate-dark"
+      : "bg-card-highlight/60",
     className,
   )}
 >
